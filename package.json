@@ -1,0 +1,56 @@
+{
+  "name": "re-color-studio-ts",
+  "version": "2.0.0",
+  "description": "TypeScript migration of the Re:Color Studio prototype.",
+  "type": "module",
+  "private": true,
+  "packageManager": "npm@11.8.0",
+  "engines": {
+    "node": ">=24.13.1 <25",
+    "npm": ">=11.8.0 <12"
+  },
+  "main": "dist/server/dev-server.js",
+  "scripts": {
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "npm run lint -- --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:mutation": "stryker run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run format:check",
+    "start": "npm run build && node dist/server/dev-server.js"
+  },
+  "keywords": [
+    "phaser",
+    "game-dev",
+    "level-editor",
+    "typescript"
+  ],
+  "author": "Rubin",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "^9.5.1",
+    "@stryker-mutator/typescript-checker": "^9.5.1",
+    "@stryker-mutator/vitest-runner": "^9.5.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.2.3",
+    "@typescript-eslint/eslint-plugin": "^8.55.0",
+    "@typescript-eslint/parser": "^8.55.0",
+    "esbuild": "^0.27.3",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-plugin-import": "^2.32.0",
+    "phaser": "^3.90.0",
+    "prettier": "^3.8.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}

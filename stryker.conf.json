@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stryker-mutator/stryker-js/master/packages/api/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "checkers": ["typescript"],
+  "tsconfigFile": "tsconfig.test.json",
+  "coverageAnalysis": "off",
+  "mutate": [
+    "src/client/managers/level/LevelSchema.ts",
+    "src/client/managers/LevelManager.ts",
+    "src/client/scenes/runtime/CoverageSystem.ts",
+    "src/server/logging/LogNormalization.ts"
+  ],
+  "thresholds": {
+    "high": 80,
+    "low": 70,
+    "break": 65
+  },
+  "reporters": ["clear-text", "progress"]
+}
